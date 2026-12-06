@@ -1,0 +1,899 @@
+{
+  "tool": "Node.js fetch",
+  "version": "v22.23.2",
+  "startedAt": "2026-12-04T18:14:35.198Z",
+  "target": "https://restful-booker.herokuapp.com",
+  "records": [
+    {
+      "id": "API-01",
+      "title": "Get token",
+      "startedAt": "2026-12-04T18:14:35.200Z",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/auth",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "[redacted]",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 756,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "token": "[redacted]"
+        }
+      }
+    },
+    {
+      "id": "API-02",
+      "title": "Create fixture",
+      "startedAt": "2026-12-04T18:14:35.957Z",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/booking",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "firstname": "QaFixture1796408075199",
+          "lastname": "Fixture",
+          "totalprice": 480,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-10",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Late arrival"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 725,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "bookingid": 2268,
+          "booking": {
+            "firstname": "QaFixture1796408075199",
+            "lastname": "Fixture",
+            "totalprice": 480,
+            "depositpaid": true,
+            "bookingdates": {
+              "checkin": "2027-07-10",
+              "checkout": "2027-07-14"
+            },
+            "additionalneeds": "Late arrival"
+          }
+        }
+      }
+    },
+    {
+      "id": "API-03",
+      "title": "Read fixture",
+      "startedAt": "2026-12-04T18:14:36.683Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/2268",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 218,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "firstname": "QaFixture1796408075199",
+          "lastname": "Fixture",
+          "totalprice": 480,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-10",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Late arrival"
+        }
+      }
+    },
+    {
+      "id": "API-04",
+      "title": "Replace fixture with token cookie",
+      "startedAt": "2026-12-04T18:14:36.902Z",
+      "request": {
+        "method": "PUT",
+        "url": "https://restful-booker.herokuapp.com/booking/2268",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Cookie": "[redacted: cookie]"
+        },
+        "body": {
+          "firstname": "QaFixture1796408075199",
+          "lastname": "Fixture",
+          "totalprice": 520,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-10",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Ground floor"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 249,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "firstname": "QaFixture1796408075199",
+          "lastname": "Fixture",
+          "totalprice": 520,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-10",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Ground floor"
+        }
+      }
+    },
+    {
+      "id": "API-05",
+      "title": "Patch deposit and preserve other fields",
+      "startedAt": "2026-12-04T18:14:37.151Z",
+      "request": {
+        "method": "PATCH",
+        "url": "https://restful-booker.herokuapp.com/booking/2268",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Cookie": "[redacted: cookie]"
+        },
+        "body": {
+          "depositpaid": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 228,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "firstname": "QaFixture1796408075199",
+          "lastname": "Fixture",
+          "totalprice": 520,
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2027-07-10",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Ground floor"
+        }
+      }
+    },
+    {
+      "id": "API-06",
+      "title": "Delete fixture",
+      "startedAt": "2026-12-04T18:14:37.380Z",
+      "request": {
+        "method": "DELETE",
+        "url": "https://restful-booker.herokuapp.com/booking/2268",
+        "headers": {
+          "Accept": "application/json",
+          "Cookie": "[redacted: cookie]"
+        }
+      },
+      "response": {
+        "status": 201,
+        "ms": 250,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Created"
+      }
+    },
+    {
+      "id": "API-07",
+      "title": "Confirm fixture was removed",
+      "startedAt": "2026-12-04T18:14:37.631Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/2268",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 404,
+        "ms": 230,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Not Found"
+      }
+    },
+    {
+      "id": "API-08",
+      "title": "Ping",
+      "startedAt": "2026-12-04T18:14:37.862Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/ping",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 201,
+        "ms": 263,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Created"
+      }
+    },
+    {
+      "id": "API-09",
+      "title": "Wrong password",
+      "startedAt": "2026-12-04T18:14:38.126Z",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/auth",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "[redacted]",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 250,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "reason": "Bad credentials"
+        }
+      }
+    },
+    {
+      "id": "API-10",
+      "title": "Auth called with the wrong method",
+      "startedAt": "2026-12-04T18:14:38.378Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/auth",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 404,
+        "ms": 265,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Not Found"
+      }
+    },
+    {
+      "id": "API-11",
+      "title": "Authenticate for checks",
+      "startedAt": "2026-12-04T18:14:38.644Z",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/auth",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "[redacted]",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 221,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "token": "[redacted]"
+        }
+      }
+    },
+    {
+      "id": "API-12",
+      "title": "Create disposable comparison fixture",
+      "startedAt": "2026-12-04T18:14:38.866Z",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/booking",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "firstname": "QaFixture1796408077862",
+          "lastname": "Fixture",
+          "totalprice": 480,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-10",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Late arrival"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 243,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "bookingid": 2287,
+          "booking": {
+            "firstname": "QaFixture1796408077862",
+            "lastname": "Fixture",
+            "totalprice": 480,
+            "depositpaid": true,
+            "bookingdates": {
+              "checkin": "2027-07-10",
+              "checkout": "2027-07-14"
+            },
+            "additionalneeds": "Late arrival"
+          }
+        }
+      }
+    },
+    {
+      "id": "API-13",
+      "title": "Patch without credentials",
+      "startedAt": "2026-12-04T18:14:39.110Z",
+      "request": {
+        "method": "PATCH",
+        "url": "https://restful-booker.herokuapp.com/booking/2287",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "depositpaid": false
+        }
+      },
+      "response": {
+        "status": 403,
+        "ms": 228,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Forbidden"
+      }
+    },
+    {
+      "id": "API-14",
+      "title": "Patch with a wrong token",
+      "startedAt": "2026-12-04T18:14:39.339Z",
+      "request": {
+        "method": "PATCH",
+        "url": "https://restful-booker.herokuapp.com/booking/2287",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Cookie": "[redacted: invalid]"
+        },
+        "body": {
+          "depositpaid": false
+        }
+      },
+      "response": {
+        "status": 403,
+        "ms": 242,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Forbidden"
+      }
+    },
+    {
+      "id": "API-15",
+      "title": "Verify denied changes did not persist",
+      "startedAt": "2026-12-04T18:14:39.583Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/2287",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 227,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "firstname": "QaFixture1796408077862",
+          "lastname": "Fixture",
+          "totalprice": 480,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-10",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Late arrival"
+        }
+      }
+    },
+    {
+      "id": "API-16",
+      "title": "Patch with documented Basic credentials",
+      "startedAt": "2026-12-04T18:14:39.810Z",
+      "request": {
+        "method": "PATCH",
+        "url": "https://restful-booker.herokuapp.com/booking/2287",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Authorization": "[redacted: basic]"
+        },
+        "body": {
+          "depositpaid": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 249,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "firstname": "QaFixture1796408077862",
+          "lastname": "Fixture",
+          "totalprice": 480,
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2027-07-10",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Late arrival"
+        }
+      }
+    },
+    {
+      "id": "API-17",
+      "title": "Filter by exact synthetic guest name",
+      "startedAt": "2026-12-04T18:14:40.060Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking?firstname=QaFixture1796408077862&lastname=Fixture",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 228,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": [
+          {
+            "bookingid": 2287
+          }
+        ]
+      }
+    },
+    {
+      "id": "API-18",
+      "title": "Check-out lower-bound filter",
+      "startedAt": "2026-12-04T18:14:40.289Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking?firstname=QaFixture1796408077862&lastname=Fixture&checkout=2027-07-15",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 332,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": [
+          {
+            "bookingid": 2287
+          }
+        ]
+      }
+    },
+    {
+      "id": "API-19",
+      "title": "Read using documented XML media type",
+      "startedAt": "2026-12-04T18:14:40.621Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/2287",
+        "headers": {
+          "Accept": "application/xml"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 861,
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "body": "<?xml version='1.0'?>\n<booking>\n    <firstname>QaFixture1796408077862</firstname>\n    <lastname>Fixture</lastname>\n    <totalprice>480</totalprice>\n    <depositpaid>false</depositpaid>\n    <bookingdates>\n        <checkin>2027-07-10</checkin>\n        <checkout>2027-07-14</checkout>\n    </bookingdates>\n    <additionalneeds>Late arrival</additionalneeds>\n</booking>"
+      }
+    },
+    {
+      "id": "API-20",
+      "title": "Send token to public GET via documented cookie",
+      "startedAt": "2026-12-04T18:14:41.483Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/2287",
+        "headers": {
+          "Accept": "application/json",
+          "Cookie": "[redacted: cookie]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 249,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "firstname": "QaFixture1796408077862",
+          "lastname": "Fixture",
+          "totalprice": 480,
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2027-07-10",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Late arrival"
+        }
+      }
+    },
+    {
+      "id": "API-21",
+      "title": "Omit documented required additionalneeds",
+      "startedAt": "2026-12-04T18:14:41.733Z",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/booking",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "firstname": "QaFixture1796408077862",
+          "lastname": "OptionalFixture",
+          "totalprice": 480,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-10",
+            "checkout": "2027-07-14"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 239,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "bookingid": 2313,
+          "booking": {
+            "firstname": "QaFixture1796408077862",
+            "lastname": "OptionalFixture",
+            "totalprice": 480,
+            "depositpaid": true,
+            "bookingdates": {
+              "checkin": "2027-07-10",
+              "checkout": "2027-07-14"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "API-22",
+      "title": "Create reversed-date SQL analogue",
+      "startedAt": "2026-12-04T18:14:41.973Z",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/booking",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "firstname": "QaFixture1796408077862",
+          "lastname": "DatesFixture",
+          "totalprice": 480,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-14",
+            "checkout": "2027-07-10"
+          },
+          "additionalneeds": "Late arrival"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 248,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "bookingid": 2315,
+          "booking": {
+            "firstname": "QaFixture1796408077862",
+            "lastname": "DatesFixture",
+            "totalprice": 480,
+            "depositpaid": true,
+            "bookingdates": {
+              "checkin": "2027-07-14",
+              "checkout": "2027-07-10"
+            },
+            "additionalneeds": "Late arrival"
+          }
+        }
+      }
+    },
+    {
+      "id": "API-23",
+      "title": "Read reversed dates back if accepted",
+      "startedAt": "2026-12-04T18:14:42.221Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/2315",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 227,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "firstname": "QaFixture1796408077862",
+          "lastname": "DatesFixture",
+          "totalprice": 480,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-14",
+            "checkout": "2027-07-10"
+          },
+          "additionalneeds": "Late arrival"
+        }
+      }
+    },
+    {
+      "id": "API-24",
+      "title": "Create zero-night SQL analogue",
+      "startedAt": "2026-12-04T18:14:42.449Z",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/booking",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "firstname": "QaFixture1796408077862",
+          "lastname": "ZeroFixture",
+          "totalprice": 480,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-14",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Late arrival"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 244,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "bookingid": 2318,
+          "booking": {
+            "firstname": "QaFixture1796408077862",
+            "lastname": "ZeroFixture",
+            "totalprice": 480,
+            "depositpaid": true,
+            "bookingdates": {
+              "checkin": "2027-07-14",
+              "checkout": "2027-07-14"
+            },
+            "additionalneeds": "Late arrival"
+          }
+        }
+      }
+    },
+    {
+      "id": "API-25",
+      "title": "Read equal dates back if accepted",
+      "startedAt": "2026-12-04T18:14:42.694Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/2318",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 230,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "firstname": "QaFixture1796408077862",
+          "lastname": "ZeroFixture",
+          "totalprice": 480,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-07-14",
+            "checkout": "2027-07-14"
+          },
+          "additionalneeds": "Late arrival"
+        }
+      }
+    },
+    {
+      "id": "API-26",
+      "title": "Read with documented form media type",
+      "startedAt": "2026-12-04T18:14:42.925Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/2287",
+        "headers": {
+          "Accept": "application/x-www-form-urlencoded"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 248,
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "body": "formurlencoded is not a function"
+      }
+    },
+    {
+      "id": "API-27",
+      "title": "Clean up optional fixture",
+      "startedAt": "2026-12-04T18:14:43.174Z",
+      "request": {
+        "method": "DELETE",
+        "url": "https://restful-booker.herokuapp.com/booking/2313",
+        "headers": {
+          "Accept": "application/json",
+          "Cookie": "[redacted: cookie]"
+        }
+      },
+      "response": {
+        "status": 201,
+        "ms": 229,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Created"
+      }
+    },
+    {
+      "id": "API-28",
+      "title": "Clean up reverse fixture",
+      "startedAt": "2026-12-04T18:14:43.404Z",
+      "request": {
+        "method": "DELETE",
+        "url": "https://restful-booker.herokuapp.com/booking/2315",
+        "headers": {
+          "Accept": "application/json",
+          "Cookie": "[redacted: cookie]"
+        }
+      },
+      "response": {
+        "status": 201,
+        "ms": 249,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Created"
+      }
+    },
+    {
+      "id": "API-29",
+      "title": "Clean up zero fixture",
+      "startedAt": "2026-12-04T18:14:43.655Z",
+      "request": {
+        "method": "DELETE",
+        "url": "https://restful-booker.herokuapp.com/booking/2318",
+        "headers": {
+          "Accept": "application/json",
+          "Cookie": "[redacted: cookie]"
+        }
+      },
+      "response": {
+        "status": 201,
+        "ms": 228,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Created"
+      }
+    },
+    {
+      "id": "API-30",
+      "title": "Clean up comparison fixture",
+      "startedAt": "2026-12-04T18:14:43.884Z",
+      "request": {
+        "method": "DELETE",
+        "url": "https://restful-booker.herokuapp.com/booking/2287",
+        "headers": {
+          "Accept": "application/json",
+          "Cookie": "[redacted: cookie]"
+        }
+      },
+      "response": {
+        "status": 201,
+        "ms": 251,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Created"
+      }
+    },
+    {
+      "id": "API-31",
+      "title": "Confirm comparison fixture removal",
+      "startedAt": "2026-12-04T18:14:44.136Z",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/2287",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 404,
+        "ms": 228,
+        "headers": {
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Not Found"
+      }
+    }
+  ],
+  "finishedAt": "2026-12-04T18:14:44.365Z"
+}

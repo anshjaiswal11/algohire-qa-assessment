@@ -1,0 +1,413 @@
+{
+  "browser": "Chromium 151.0.7922.34",
+  "viewport": "1440x900 and 390x844",
+  "sessions": [
+    {
+      "id": "EXP-01",
+      "startedAt": "2026-12-04T18:16:41.223Z",
+      "checks": [
+        {
+          "label": "Public room cards",
+          "at": "2026-12-04T18:16:44.520Z",
+          "value": [
+            {
+              "href": "/reservation/1?checkin=2026-12-04&checkout=2026-12-05",
+              "card": [
+                "Single",
+                "Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.",
+                " TV",
+                " WiFi",
+                " Safe",
+                "£100 per night",
+                "Book now"
+              ]
+            },
+            {
+              "href": "/reservation/2?checkin=2026-12-04&checkout=2026-12-05",
+              "card": [
+                "Double",
+                "Vestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl.",
+                " TV",
+                " Radio",
+                " Safe",
+                "£150 per night",
+                "Book now"
+              ]
+            },
+            {
+              "href": "/reservation/3?checkin=2026-12-04&checkout=2026-12-05",
+              "card": [
+                "Suite",
+                "Etiam metus metus, fringilla ac sagittis id, consequat vel neque. Nunc commodo quis nisl nec posuere. Etiam at accumsan ex.",
+                " Radio",
+                " WiFi",
+                " Safe",
+                "£225 per night",
+                "Book now"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Accessible names and associations of date fields",
+          "at": "2026-12-04T18:16:44.532Z",
+          "value": [
+            {
+              "value": "04/12/2026",
+              "labels": [],
+              "ariaLabel": null,
+              "ariaLabelledBy": null
+            },
+            {
+              "value": "05/12/2026",
+              "labels": [],
+              "ariaLabel": null,
+              "ariaLabelledBy": null
+            }
+          ]
+        },
+        {
+          "label": "Availability accessibility tree",
+          "at": "2026-12-04T18:16:44.544Z",
+          "value": "- heading \"Check Availability & Book Your Stay\" [level=3]\n- text: Check In\n- textbox: 04/12/2026\n- text: Check Out\n- textbox: 05/12/2026\n- button \"Check Availability\""
+        },
+        {
+          "label": "Reservation price and state",
+          "at": "2026-12-04T18:16:45.930Z",
+          "value": "\n£225\nper night\nTodayBackNext\nDecember 2026\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n29\n30\n01\n02\n03\n04\n05\nSelected\n06\n07\n08\n09\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n01\n02\nPrice Summary\n£225 x 1 nights\n£225\nCleaning fee\n£25\nService fee\n£15\nTotal\n£265\nReserve Now\n"
+        },
+        {
+          "label": "Guest form fields",
+          "at": "2026-12-04T18:16:46.337Z",
+          "value": [
+            {
+              "outer": "<input class=\"form-control room-firstname\" placeholder=\"Firstname\" aria-label=\"Firstname\" aria-describedby=\"basic-addon1\" type=\"text\" value=\"\" name=\"firstname\">"
+            },
+            {
+              "outer": "<input class=\"form-control room-lastname\" placeholder=\"Lastname\" aria-label=\"Lastname\" aria-describedby=\"basic-addon1\" type=\"text\" value=\"\" name=\"lastname\">"
+            },
+            {
+              "outer": "<input class=\"form-control room-email\" placeholder=\"Email\" aria-label=\"Email\" aria-describedby=\"basic-addon1\" type=\"text\" value=\"\" name=\"email\">"
+            },
+            {
+              "outer": "<input class=\"form-control room-phone\" placeholder=\"Phone\" aria-label=\"Phone\" aria-describedby=\"basic-addon1\" type=\"text\" value=\"\" name=\"phone\">"
+            }
+          ]
+        },
+        {
+          "label": "Guest form controls",
+          "at": "2026-12-04T18:16:46.343Z",
+          "value": [
+            "Reserve Now",
+            "Cancel"
+          ]
+        },
+        {
+          "label": "Empty booking feedback",
+          "at": "2026-12-04T18:16:47.331Z",
+          "value": "\n£225\nper night\nmust not be empty\nsize must be between 11 and 21\nsize must be between 3 and 30\nmust not be empty\nFirstname should not be blank\nsize must be between 3 and 18\nLastname should not be blank\nPrice Summary\n£225 x 1 nights\n£225\nCleaning fee\n£25\nService fee\n£15\nTotal\n£265\nReserve NowCancel\n"
+        },
+        {
+          "label": "Equal-date detail deep link",
+          "at": "2026-12-04T18:16:48.704Z",
+          "value": {
+            "url": "https://automationintesting.online/reservation/1?checkin=2026-12-08&checkout=2026-12-08",
+            "priceSummary": "Price Summary\n£100 x 0 nights\n£0\nCleaning fee\n£25\nService fee\n£15\nTotal\n£40\nReserve Now"
+          }
+        },
+        {
+          "label": "Mobile geometry and menu before interaction",
+          "at": "2026-12-04T18:16:49.382Z",
+          "value": {
+            "viewport": 390,
+            "scroll": 390,
+            "toggle": "<button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\"><span class=\"navbar-toggler-icon\"></span></button>"
+          }
+        },
+        {
+          "label": "Mobile expanded state",
+          "at": "2026-12-04T18:16:49.429Z",
+          "value": "true"
+        }
+      ],
+      "network": [],
+      "finishedAt": "2026-12-04T18:16:49.868Z",
+      "transport": []
+    },
+    {
+      "id": "EXP-02",
+      "startedAt": "2026-12-04T18:18:52.958Z",
+      "checks": [
+        {
+          "label": "Admin navigation",
+          "at": "2026-12-04T18:18:56.937Z",
+          "value": "Restful Booker Platform Demo\nRooms\nReport\nBranding\nMessages 4\nFront Page\nLogout"
+        },
+        {
+          "label": "Synthetic room create status",
+          "at": "2026-12-04T18:18:57.394Z",
+          "value": 200
+        },
+        {
+          "label": "Admin fixture row",
+          "at": "2026-12-04T18:18:57.769Z",
+          "value": "846\nFamily\nfalse\n129\nWiFi"
+        },
+        {
+          "label": "Public room API own fixture",
+          "at": "2026-12-04T18:18:58.452Z",
+          "value": {
+            "accessible": false,
+            "description": "Please enter a description for this room",
+            "features": [
+              "WiFi"
+            ],
+            "image": "https://www.mwtestconsultancy.co.uk/img/room1.jpg",
+            "roomName": "846",
+            "roomPrice": 129,
+            "roomid": 6,
+            "type": "Family"
+          }
+        },
+        {
+          "label": "Public room card exists",
+          "at": "2026-12-04T18:19:00.282Z",
+          "value": 0
+        },
+        {
+          "label": "Fixture management controls",
+          "at": "2026-12-04T18:19:01.354Z",
+          "value": {
+            "url": "https://automationintesting.online/admin/room/6",
+            "body": "Restful Booker Platform Demo\nRooms\nReport\nBranding\nMessages\nFront Page\nLogout\nLoading...\n\nLoading..."
+          }
+        },
+        {
+          "label": "Admin booking report controls",
+          "at": "2026-12-04T18:19:02.069Z",
+          "value": [
+            "Logout"
+          ]
+        },
+        {
+          "label": "Cleanup own synthetic room",
+          "at": "2026-12-04T18:19:02.347Z",
+          "value": {
+            "id": 6,
+            "status": 202
+          }
+        },
+        {
+          "label": "Session interrupted",
+          "at": "2026-12-04T18:19:12.399Z",
+          "value": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#username') to be visible\u001b[22m"
+        }
+      ],
+      "network": [],
+      "transport": [
+        {
+          "url": "https://automationintesting.online/ui-api/auth/login",
+          "method": "POST",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/auth/validate",
+          "method": "POST",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/message/count",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/room",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/room",
+          "method": "POST",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/room",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/auth/validate",
+          "method": "POST",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/message/count",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/booking/?roomid=6",
+          "method": "GET",
+          "type": "fetch",
+          "status": 308
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/room/6",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/auth/validate",
+          "method": "POST",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/auth/logout",
+          "method": "POST",
+          "type": "fetch",
+          "status": 500
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/booking?roomid=6",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/report",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/branding",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/room",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        }
+      ],
+      "finishedAt": "2026-12-04T18:19:12.400Z"
+    },
+    {
+      "id": "EXP-03",
+      "startedAt": "2026-12-04T18:19:12.467Z",
+      "checks": [
+        {
+          "label": "Browser contact confirmation",
+          "at": "2026-12-04T18:19:18.208Z",
+          "value": {
+            "status": 200,
+            "visibleText": "Shady Meadows B&B\nRooms\nBooking\nAmenities\nLocation\nContact\nAdmin\nWelcome to Shady Meadows B&B\n\nWelcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\n\nBook Now\nCheck Availability & Book Your Stay\nCheck In\nCheck Out\nCheck Avail",
+            "request": "{\"name\":\"Qa Fixture\",\"email\":\"qa-fixture@example.com\",\"phone\":\"00000000000\",\"subject\":\"Qa Contact mx9b50pq\",\"description\":\"Synthetic message about an accessibility preference.\"}"
+          }
+        },
+        {
+          "label": "Synthetic message before opening",
+          "at": "2026-12-04T18:19:23.266Z",
+          "value": {
+            "row": "Qa Fixture\nQa Contact mx9b50pq",
+            "classes": "row detail read-false",
+            "badge": "Messages 2"
+          }
+        },
+        {
+          "label": "Message modal read marks",
+          "at": "2026-12-04T18:19:24.134Z",
+          "value": {
+            "badge": "Messages 2",
+            "buttons": [
+              "Logout",
+              "Close"
+            ],
+            "close": 0
+          }
+        }
+      ],
+      "network": [],
+      "transport": [
+        {
+          "url": "https://automationintesting.online/ui-api/branding",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/room",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/message",
+          "method": "POST",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/auth/login",
+          "method": "POST",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/auth/validate",
+          "method": "POST",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/message/count",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/room",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/auth/validate",
+          "method": "POST",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/message",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/message/2",
+          "method": "GET",
+          "type": "fetch",
+          "status": 200
+        },
+        {
+          "url": "https://automationintesting.online/ui-api/message/2/read",
+          "method": "PUT",
+          "type": "fetch",
+          "status": 500
+        }
+      ],
+      "finishedAt": "2026-12-04T18:19:24.183Z"
+    }
+  ]
+}

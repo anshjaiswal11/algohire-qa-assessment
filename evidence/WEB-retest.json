@@ -1,0 +1,214 @@
+{
+  "browser": "Chromium 151.0.7922.34",
+  "startedAt": "2026-12-04T18:20:17.249Z",
+  "actions": [
+    {
+      "at": "2026-12-04T18:20:22.700Z",
+      "check": "Create controlled room",
+      "result": 200
+    },
+    {
+      "at": "2026-12-04T18:20:23.369Z",
+      "check": "Room storage oracle",
+      "result": {
+        "accessible": false,
+        "description": "Please enter a description for this room",
+        "features": [
+          "WiFi"
+        ],
+        "image": "https://www.mwtestconsultancy.co.uk/img/room1.jpg",
+        "roomName": "896",
+        "roomPrice": 137,
+        "roomid": 7,
+        "type": "Family"
+      }
+    },
+    {
+      "at": "2026-12-04T18:20:26.377Z",
+      "check": "Fresh public home discovery",
+      "result": {
+        "roomId": 7,
+        "links": [
+          "/reservation/1?checkin=2026-12-04&checkout=2026-12-05",
+          "/reservation/2?checkin=2026-12-04&checkout=2026-12-05",
+          "/reservation/3?checkin=2026-12-04&checkout=2026-12-05"
+        ],
+        "fixtureListed": false
+      }
+    },
+    {
+      "at": "2026-12-04T18:20:27.325Z",
+      "check": "Direct public detail",
+      "result": {
+        "url": "https://automationintesting.online/reservation/7?checkin=2026-12-13&checkout=2026-12-15",
+        "header": "Shady Meadows B&B\nRooms\nBooking\nAmenities\nLocation\nContact\nAdmin\nHome\nRooms\nFamily Room\nFamily Room\n Max 2 Guests\nRoom Description\n\nPlease enter a description for this room\n\nRoom Features\nWiFi\n",
+        "price": "Price Summary\n£137 x 2 nights\n£274\nCleaning fee\n£25\nService fee\n£15\nTotal\n£314\nReserve Now"
+      }
+    },
+    {
+      "at": "2026-12-04T18:20:27.873Z",
+      "check": "Browser booking request and response",
+      "result": {
+        "url": "https://automationintesting.online/ui-api/booking",
+        "request": {
+          "roomid": 7,
+          "firstname": "QaFixture",
+          "lastname": "BrowserProbe",
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2026-12-13",
+            "checkout": "2026-12-15"
+          },
+          "email": "qa-fixture@example.com",
+          "phone": "00000000000"
+        },
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "bookingdates": {
+            "checkin": "2026-12-13",
+            "checkout": "2026-12-15"
+          },
+          "bookingid": 8,
+          "depositpaid": false,
+          "firstname": "QaFixture",
+          "lastname": "BrowserProbe",
+          "roomid": 7
+        }
+      }
+    },
+    {
+      "at": "2026-12-04T18:20:28.340Z",
+      "check": "Browser confirmation",
+      "result": "Booking Confirmed\n\nYour booking has been confirmed for the following dates:\n\n2026-12-13 - 2026-12-15\n\nReturn home\nSimilar Rooms You Might Like\nSingle\n2 Guests\n£100/night\n\nAenean porttitor mauris sit amet lacinia molestie. In posuere accu"
+    },
+    {
+      "at": "2026-12-04T18:20:29.092Z",
+      "check": "Variation equal dates after captured browser request",
+      "result": {
+        "url": "https://automationintesting.online/ui-api/booking",
+        "request": {
+          "roomid": 7,
+          "firstname": "QaFixture",
+          "lastname": "ReplayProbe",
+          "depositpaid": false,
+          "bookingdates": {
+            "checkin": "2026-12-15",
+            "checkout": "2026-12-15"
+          },
+          "email": "qa-fixture@example.com",
+          "phone": "00000000000"
+        },
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": "Failed to create booking"
+        }
+      }
+    },
+    {
+      "at": "2026-12-04T18:20:29.838Z",
+      "check": "Checkout date picker boundary",
+      "result": {
+        "defaultIn": "04/12/2026",
+        "defaultOut": "05/12/2026",
+        "disabledCells": 0,
+        "days": []
+      }
+    },
+    {
+      "at": "2026-12-04T18:20:30.492Z",
+      "check": "Cleanup own booking",
+      "result": {
+        "id": 8,
+        "status": 202
+      }
+    },
+    {
+      "at": "2026-12-04T18:20:30.862Z",
+      "check": "Cleanup own room",
+      "result": {
+        "id": 7,
+        "status": 202
+      }
+    }
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/ui-api/room",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "method": "POST",
+      "path": "/ui-api/room",
+      "requestBody": {
+        "roomName": "896",
+        "type": "Family",
+        "accessible": false,
+        "description": "Please enter a description for this room",
+        "image": "https://www.mwtestconsultancy.co.uk/img/room1.jpg",
+        "roomPrice": "137",
+        "features": [
+          "WiFi"
+        ]
+      },
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/ui-api/room",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/ui-api/room",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/ui-api/room/7",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/ui-api/room",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "method": "POST",
+      "path": "/ui-api/booking",
+      "requestBody": {
+        "roomid": 7,
+        "firstname": "QaFixture",
+        "lastname": "BrowserProbe",
+        "depositpaid": false,
+        "bookingdates": {
+          "checkin": "2026-12-13",
+          "checkout": "2026-12-15"
+        },
+        "email": "qa-fixture@example.com",
+        "phone": "00000000000"
+      },
+      "status": 201,
+      "mimeType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/ui-api/room",
+      "status": 200,
+      "mimeType": "application/json"
+    }
+  ],
+  "finishedAt": "2026-12-04T18:20:30.862Z"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Algohire QA blank environment",
+  "values": [
+    {
+      "key": "rb_base_url",
+      "value": "https://restful-booker.herokuapp.com"
+    },
+    {
+      "key": "website_base_url",
+      "value": "https://automationintesting.online"
+    },
+    {
+      "key": "rb_username",
+      "value": ""
+    },
+    {
+      "key": "rb_password",
+      "value": "",
+      "type": "secret"
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

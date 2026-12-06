@@ -1,0 +1,175 @@
+{
+  "folder": "01 Chained booking lifecycle",
+  "client": "Newman 6.2.3",
+  "startedAt": "2026-12-04T18:24:30.909Z",
+  "requests": [
+    {
+      "id": "API-01",
+      "label": "API-01 Get token",
+      "status": 200,
+      "ms": 807,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Get token",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-02",
+      "label": "API-02 Create fixture",
+      "status": 200,
+      "ms": 237,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Create fixture",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-03",
+      "label": "API-03 Read fixture",
+      "status": 200,
+      "ms": 236,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Read fixture",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-04",
+      "label": "API-04 Replace fixture with token cookie",
+      "status": 200,
+      "ms": 237,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Replace fixture with token cookie",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-05",
+      "label": "API-05 Patch deposit and preserve other fields",
+      "status": 200,
+      "ms": 239,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Patch deposit and preserve other fields",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-06",
+      "label": "API-06 Delete fixture",
+      "status": 201,
+      "ms": 237,
+      "assertions": [
+        {
+          "description": "HTTP 201",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-07",
+      "label": "API-07 Confirm fixture was removed",
+      "status": 404,
+      "ms": 237,
+      "assertions": [
+        {
+          "description": "HTTP 404",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        },
+        {
+          "description": "Confirm fixture was removed",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-04T18:24:33.961Z",
+  "failed": 0,
+  "assertionCount": 27,
+  "runError": null
+}

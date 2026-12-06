@@ -1,0 +1,1211 @@
+{
+  "info": {
+    "name": "Algohire QA | Restful-booker and website comparison",
+    "description": "See README for environment variables and safe cleanup. Use only the named public practice targets.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "booking_id",
+      "value": ""
+    },
+    {
+      "key": "run_name",
+      "value": ""
+    },
+    {
+      "key": "optional_id",
+      "value": ""
+    },
+    {
+      "key": "reverse_id",
+      "value": ""
+    },
+    {
+      "key": "zero_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Chained booking lifecycle",
+      "description": "Run this folder in order. Each mutation targets its synthetic booking only.",
+      "item": [
+        {
+          "name": "API-01 Get token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/auth",
+            "description": "API-01 | Get token",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{rb_username}}\",\n  \"password\": \"{{rb_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "['token','booking_id','optional_id','reverse_id','zero_id'].forEach(key=>pm.collectionVariables.unset(key));",
+                  "pm.collectionVariables.set('run_name', 'QaFixture'+Date.now());",
+                  "if (!pm.variables.get('rb_username') || !pm.variables.get('rb_password')) throw new Error('Set the local environment credentials first');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Get token', () => { pm.expect(b.token).to.be.a('string').and.not.empty; pm.collectionVariables.set('token', b.token); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-02 Create fixture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking",
+            "description": "API-02 | Create fixture",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"{{run_name}}\",\n  \"lastname\": \"Fixture\",\n  \"totalprice\": 480,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-07-10\",\n    \"checkout\": \"2027-07-14\"\n  },\n  \"additionalneeds\": \"Late arrival\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Create fixture', () => { pm.expect(b.bookingid).to.be.a('number'); pm.expect(b.booking).to.deep.eql(JSON.parse(pm.variables.replaceIn(pm.request.body.raw))); pm.collectionVariables.set('booking_id', String(b.bookingid)); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-03 Read fixture",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-03 | Read fixture"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Read fixture', () => { pm.expect(b.firstname).to.eql(pm.collectionVariables.get('run_name')); pm.expect(b.bookingdates).to.deep.eql({checkin:'2027-07-10',checkout:'2027-07-14'}); pm.expect(b.totalprice).to.eql(480); pm.expect(b.depositpaid).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-04 Replace fixture with token cookie",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-04 | Replace fixture with token cookie",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"{{run_name}}\",\n  \"lastname\": \"Fixture\",\n  \"totalprice\": 520,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-07-10\",\n    \"checkout\": \"2027-07-14\"\n  },\n  \"additionalneeds\": \"Ground floor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Replace fixture with token cookie', () => { pm.expect(b).to.deep.eql(JSON.parse(pm.variables.replaceIn(pm.request.body.raw))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-05 Patch deposit and preserve other fields",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-05 | Patch deposit and preserve other fields",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"depositpaid\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Patch deposit and preserve other fields', () => { pm.expect(b).to.deep.eql({firstname:pm.collectionVariables.get('run_name'),lastname:'Fixture',totalprice:520,depositpaid:false,bookingdates:{checkin:'2027-07-10',checkout:'2027-07-14'},additionalneeds:'Ground floor'}); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-06 Delete fixture",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-06 | Delete fixture"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Created\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-07 Confirm fixture was removed",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-07 | Confirm fixture was removed"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Not Found\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });",
+                  "pm.test('Confirm fixture was removed', () => { pm.collectionVariables.unset('booking_id'); pm.collectionVariables.unset('token'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Contract and data probes",
+      "description": "Run in order so the last requests can clean up. Failed contract assertions can be expected evidence. Keep runner bail disabled for this folder.",
+      "item": [
+        {
+          "name": "API-08 Ping",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/ping",
+            "description": "API-08 | Ping"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Created\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-09 Wrong password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/auth",
+            "description": "API-09 | Wrong password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{rb_username}}\",\n  \"password\": \"invalid-fixture-credential\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Wrong password', () => { pm.expect(b.reason).to.eql('Bad credentials'); pm.expect(b).not.to.have.property('token'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-10 Auth called with the wrong method",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/auth",
+            "description": "API-10 | Auth called with the wrong method"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Not Found\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-11 Authenticate for checks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/auth",
+            "description": "API-11 | Authenticate for checks",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{rb_username}}\",\n  \"password\": \"{{rb_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "['token','booking_id','optional_id','reverse_id','zero_id'].forEach(key=>pm.collectionVariables.unset(key));",
+                  "pm.collectionVariables.set('run_name', 'QaFixture'+Date.now());",
+                  "if (!pm.variables.get('rb_username') || !pm.variables.get('rb_password')) throw new Error('Set the local environment credentials first');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Authenticate for checks', () => { pm.expect(b.token).to.be.a('string').and.not.empty; pm.collectionVariables.set('token', b.token); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-12 Create disposable comparison fixture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking",
+            "description": "API-12 | Create disposable comparison fixture",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"{{run_name}}\",\n  \"lastname\": \"Fixture\",\n  \"totalprice\": 480,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-07-10\",\n    \"checkout\": \"2027-07-14\"\n  },\n  \"additionalneeds\": \"Late arrival\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Create disposable comparison fixture', () => { pm.expect(b.bookingid).to.be.a('number'); pm.expect(b.booking).to.deep.eql(JSON.parse(pm.variables.replaceIn(pm.request.body.raw))); pm.collectionVariables.set('booking_id', String(b.bookingid)); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-13 Patch without credentials",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-13 | Patch without credentials",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"depositpaid\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Forbidden\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-14 Patch with a wrong token",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token=invalid-fixture-token"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-14 | Patch with a wrong token",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"depositpaid\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Forbidden\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-15 Verify denied changes did not persist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-15 | Verify denied changes did not persist"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Verify denied changes did not persist', () => { pm.expect(b.depositpaid).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-16 Patch with documented Basic credentials",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-16 | Patch with documented Basic credentials",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"depositpaid\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{rb_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{rb_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Patch with documented Basic credentials', () => { pm.expect(b.depositpaid).to.eql(false); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-17 Filter by exact synthetic guest name",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking?firstname={{run_name}}&lastname=Fixture",
+            "description": "API-17 | Filter by exact synthetic guest name"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Filter by exact synthetic guest name', () => { pm.expect(b.map(x=>x.bookingid)).to.include(Number(pm.collectionVariables.get('booking_id'))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-18 Check-out lower-bound filter",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking?firstname={{run_name}}&lastname=Fixture&checkout=2027-07-15",
+            "description": "API-18 | Check-out lower-bound filter"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Check-out lower-bound filter', () => { pm.expect(b.map(x=>x.bookingid), 'Checkout is before documented filter lower bound').not.to.include(Number(pm.collectionVariables.get('booking_id'))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-19 Read using documented XML media type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-19 | Read using documented XML media type"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Negotiated media type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/xml'));",
+                  "pm.test('Read using documented XML media type', () => { pm.expect(pm.response.text()).to.include('<booking>'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-20 Send token to public GET via documented cookie",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-20 | Send token to public GET via documented cookie"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Send token to public GET via documented cookie', () => { pm.expect(b.firstname).to.eql(pm.collectionVariables.get('run_name')); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-21 Omit documented required additionalneeds",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking",
+            "description": "API-21 | Omit documented required additionalneeds",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"{{run_name}}\",\n  \"lastname\": \"OptionalFixture\",\n  \"totalprice\": 480,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-07-10\",\n    \"checkout\": \"2027-07-14\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "try { const body=pm.response.json(); if (Number.isInteger(body.bookingid)) pm.collectionVariables.set('optional_id', String(body.bookingid)); } catch (e) {}",
+                  "pm.test('Omit documented required additionalneeds', () => { pm.expect(pm.response.code, 'Required field omitted').to.be.within(400,499); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-22 Create reversed-date SQL analogue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking",
+            "description": "API-22 | Create reversed-date SQL analogue",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"{{run_name}}\",\n  \"lastname\": \"DatesFixture\",\n  \"totalprice\": 480,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-07-14\",\n    \"checkout\": \"2027-07-10\"\n  },\n  \"additionalneeds\": \"Late arrival\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "try { const body=pm.response.json(); if (Number.isInteger(body.bookingid)) pm.collectionVariables.set('reverse_id', String(body.bookingid)); } catch (e) {}",
+                  "pm.test('Create reversed-date SQL analogue', () => { pm.expect(pm.response.code, 'Checkout before check-in').to.be.within(400,499); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-23 Read reversed dates back if accepted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{reverse_id}}",
+            "description": "API-23 | Read reversed dates back if accepted"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('reverse_id')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Read reversed dates back if accepted', () => { pm.expect(b.bookingdates).to.deep.eql({checkin:'2027-07-14',checkout:'2027-07-10'}); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-24 Create zero-night SQL analogue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking",
+            "description": "API-24 | Create zero-night SQL analogue",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"{{run_name}}\",\n  \"lastname\": \"ZeroFixture\",\n  \"totalprice\": 480,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-07-14\",\n    \"checkout\": \"2027-07-14\"\n  },\n  \"additionalneeds\": \"Late arrival\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "try { const body=pm.response.json(); if (Number.isInteger(body.bookingid)) pm.collectionVariables.set('zero_id', String(body.bookingid)); } catch (e) {}",
+                  "pm.test('Create zero-night SQL analogue', () => { pm.expect(pm.response.code, 'Zero-night reservation').to.be.within(400,499); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-25 Read equal dates back if accepted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{zero_id}}",
+            "description": "API-25 | Read equal dates back if accepted"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('zero_id')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('JSON content type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "let b; try { b = pm.response.json(); } catch (e) {}",
+                  "pm.test('Read equal dates back if accepted', () => { pm.expect(b.bookingdates.checkin).to.eql(b.bookingdates.checkout); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-26 Read with documented form media type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-26 | Read with documented form media type"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Negotiated media type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/x-www-form-urlencoded'));",
+                  "pm.test('Read with documented form media type', () => { pm.expect(pm.response.text()).to.include('bookingdates'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-27 Clean up optional fixture",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{optional_id}}",
+            "description": "API-27 | Clean up optional fixture"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('optional_id')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Created\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });",
+                  "pm.test('Clean up optional fixture', () => { pm.collectionVariables.unset('optional_id'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-28 Clean up reverse fixture",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{reverse_id}}",
+            "description": "API-28 | Clean up reverse fixture"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('reverse_id')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Created\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });",
+                  "pm.test('Clean up reverse fixture', () => { pm.collectionVariables.unset('reverse_id'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-29 Clean up zero fixture",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{zero_id}}",
+            "description": "API-29 | Clean up zero fixture"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('zero_id')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Created\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });",
+                  "pm.test('Clean up zero fixture', () => { pm.collectionVariables.unset('zero_id'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-30 Clean up comparison fixture",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-30 | Clean up comparison fixture"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Created\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-31 Confirm comparison fixture removal",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{rb_base_url}}/booking/{{booking_id}}",
+            "description": "API-31 | Confirm comparison fixture removal"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Response under 15 s (diagnostic budget)', () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+                  "pm.test('Response text and type', () => { pm.expect(pm.response.text()).to.eql(\"Not Found\"); pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain'); });",
+                  "pm.test('Confirm comparison fixture removal', () => { pm.collectionVariables.unset('booking_id'); pm.collectionVariables.unset('token'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

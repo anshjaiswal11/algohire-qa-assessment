@@ -1,0 +1,313 @@
+{
+  "startedAt": "2026-12-04T18:18:21.300Z",
+  "finishedAt": "2026-12-04T18:18:21.353Z",
+  "browser": "Chromium 151.0.7922.34",
+  "url": "https://dbfiddle.uk/BD1cnRDc",
+  "tables": [
+    [
+      [
+        "version"
+      ],
+      [
+        "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"
+      ]
+    ],
+    [
+      [
+        "room_id",
+        "room_number",
+        "confirmed_bookings",
+        "booked_value"
+      ],
+      [
+        "1",
+        "101",
+        "2",
+        "17500"
+      ],
+      [
+        "2",
+        "102",
+        "3",
+        "28000"
+      ],
+      [
+        "3",
+        "103",
+        "1",
+        "3800"
+      ],
+      [
+        "4",
+        "201",
+        "2",
+        "40500"
+      ],
+      [
+        "5",
+        "202",
+        "0",
+        "0"
+      ],
+      [
+        "6",
+        "101",
+        "1",
+        "4000"
+      ],
+      [
+        "7",
+        "203",
+        "0",
+        "0"
+      ]
+    ],
+    [
+      [
+        "guest_id",
+        "firstname",
+        "lastname",
+        "booking_count"
+      ],
+      [
+        "1",
+        "Rahul",
+        "Verma",
+        "2"
+      ],
+      [
+        "2",
+        "Meera",
+        "Nair",
+        "2"
+      ],
+      [
+        "6",
+        "Daniel",
+        "Joseph",
+        "2"
+      ]
+    ],
+    [
+      [
+        "room_id",
+        "room_number"
+      ],
+      [
+        "2",
+        "102"
+      ],
+      [
+        "3",
+        "103"
+      ],
+      [
+        "4",
+        "201"
+      ],
+      [
+        "5",
+        "202"
+      ],
+      [
+        "7",
+        "203"
+      ]
+    ],
+    [
+      [
+        "room_id",
+        "room_number",
+        "booked_nights",
+        "occupied_nights"
+      ],
+      [
+        "1",
+        "101",
+        "7",
+        "5"
+      ],
+      [
+        "2",
+        "102",
+        "3",
+        "3"
+      ],
+      [
+        "3",
+        "103",
+        "0",
+        "0"
+      ],
+      [
+        "4",
+        "201",
+        "3",
+        "3"
+      ],
+      [
+        "5",
+        "202",
+        "0",
+        "0"
+      ],
+      [
+        "6",
+        "101",
+        "1",
+        "1"
+      ],
+      [
+        "7",
+        "203",
+        "0",
+        "0"
+      ]
+    ],
+    [
+      [
+        "room_id",
+        "first_booking",
+        "second_booking",
+        "overlap_start",
+        "overlap_end_exclusive",
+        "double_booked_nights"
+      ],
+      [
+        "1",
+        "1",
+        "2",
+        "2026-03-12",
+        "2026-03-14",
+        "2"
+      ]
+    ],
+    [
+      [
+        "audit",
+        "record_ids",
+        "detail"
+      ],
+      [
+        "A02 invalid stay",
+        "3",
+        "2026-03-05 to 2026-03-03"
+      ],
+      [
+        "A02 invalid stay",
+        "4",
+        "2026-03-20 to 2026-03-20"
+      ],
+      [
+        "A03 orphan room reference",
+        "6",
+        "room=9"
+      ],
+      [
+        "A04 orphan guest reference",
+        "7",
+        "guest=42"
+      ],
+      [
+        "A05 orphan payment",
+        "7",
+        "booking=15"
+      ],
+      [
+        "A06 orphan message",
+        "3",
+        "guest=99"
+      ],
+      [
+        "A07 duplicate room number",
+        "1,6",
+        "101"
+      ],
+      [
+        "A08 unusable rate",
+        "5",
+        "rate=NULL"
+      ],
+      [
+        "A08 unusable rate",
+        "7",
+        "rate=0"
+      ],
+      [
+        "A09 duplicate guest email",
+        "1,4",
+        "same normalized email"
+      ],
+      [
+        "A10 incomplete guest contact",
+        "3",
+        "missing phone"
+      ],
+      [
+        "A10 incomplete guest contact",
+        "5",
+        "missing or malformed email"
+      ],
+      [
+        "A11 noncanonical status",
+        "8",
+        "status=Confirmed"
+      ],
+      [
+        "A12 booking entered after check-in",
+        "5",
+        "created=2026-02-20 12:00:00, checkin=2026-02-10, already created at cutoff=t"
+      ],
+      [
+        "A13 tariff difference",
+        "8",
+        "actual=21000, model=19500"
+      ],
+      [
+        "A14 duplicate payment",
+        "2,3",
+        "booking=2, amount=7500, status=captured"
+      ],
+      [
+        "A15 settlement discrepancy",
+        "11",
+        "net=0, total=4000, depositpaid=t"
+      ],
+      [
+        "A15 settlement discrepancy",
+        "2",
+        "net=15000, total=7500, depositpaid=t"
+      ],
+      [
+        "A15 settlement discrepancy",
+        "7",
+        "net=0, total=12000, depositpaid=t"
+      ],
+      [
+        "A15 settlement discrepancy",
+        "8",
+        "net=25000, total=21000, depositpaid=t"
+      ],
+      [
+        "A16 cancelled with net capture",
+        "9",
+        "net=7600"
+      ],
+      [
+        "A17 payment predates booking",
+        "9",
+        "booking=6, paid=2026-02-15 08:40:00, created=2026-02-15 08:45:00"
+      ],
+      [
+        "A18 overlap across duplicate room IDs",
+        "1,11",
+        "room number=101, room IDs=1,6"
+      ],
+      [
+        "A18 overlap across duplicate room IDs",
+        "2,11",
+        "room number=101, room IDs=1,6"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,543 @@
+{
+  "folder": "02 Contract and data probes",
+  "client": "Newman 6.2.3",
+  "startedAt": "2026-12-04T18:24:35.339Z",
+  "requests": [
+    {
+      "id": "API-08",
+      "label": "API-08 Ping",
+      "status": 201,
+      "ms": 730,
+      "assertions": [
+        {
+          "description": "HTTP 201",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-09",
+      "label": "API-09 Wrong password",
+      "status": 200,
+      "ms": 238,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Wrong password",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-10",
+      "label": "API-10 Auth called with the wrong method",
+      "status": 404,
+      "ms": 238,
+      "assertions": [
+        {
+          "description": "HTTP 404",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-11",
+      "label": "API-11 Authenticate for checks",
+      "status": 200,
+      "ms": 235,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Authenticate for checks",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-12",
+      "label": "API-12 Create disposable comparison fixture",
+      "status": 200,
+      "ms": 237,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Create disposable comparison fixture",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-13",
+      "label": "API-13 Patch without credentials",
+      "status": 403,
+      "ms": 238,
+      "assertions": [
+        {
+          "description": "HTTP 403",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-14",
+      "label": "API-14 Patch with a wrong token",
+      "status": 403,
+      "ms": 236,
+      "assertions": [
+        {
+          "description": "HTTP 403",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-15",
+      "label": "API-15 Verify denied changes did not persist",
+      "status": 200,
+      "ms": 235,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Verify denied changes did not persist",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-16",
+      "label": "API-16 Patch with documented Basic credentials",
+      "status": 200,
+      "ms": 236,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Patch with documented Basic credentials",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-17",
+      "label": "API-17 Filter by exact synthetic guest name",
+      "status": 200,
+      "ms": 236,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Filter by exact synthetic guest name",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-18",
+      "label": "API-18 Check-out lower-bound filter",
+      "status": 200,
+      "ms": 237,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Check-out lower-bound filter",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "API-19",
+      "label": "API-19 Read using documented XML media type",
+      "status": 200,
+      "ms": 240,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Negotiated media type",
+          "pass": false
+        },
+        {
+          "description": "Read using documented XML media type",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-20",
+      "label": "API-20 Send token to public GET via documented cookie",
+      "status": 200,
+      "ms": 236,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Send token to public GET via documented cookie",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-21",
+      "label": "API-21 Omit documented required additionalneeds",
+      "status": 200,
+      "ms": 236,
+      "assertions": [
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Omit documented required additionalneeds",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "API-22",
+      "label": "API-22 Create reversed-date SQL analogue",
+      "status": 200,
+      "ms": 234,
+      "assertions": [
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Create reversed-date SQL analogue",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "API-23",
+      "label": "API-23 Read reversed dates back if accepted",
+      "status": 200,
+      "ms": 233,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Read reversed dates back if accepted",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-24",
+      "label": "API-24 Create zero-night SQL analogue",
+      "status": 200,
+      "ms": 249,
+      "assertions": [
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Create zero-night SQL analogue",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "API-25",
+      "label": "API-25 Read equal dates back if accepted",
+      "status": 200,
+      "ms": 234,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "JSON content type",
+          "pass": true
+        },
+        {
+          "description": "Read equal dates back if accepted",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-26",
+      "label": "API-26 Read with documented form media type",
+      "status": 200,
+      "ms": 234,
+      "assertions": [
+        {
+          "description": "HTTP 200",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Negotiated media type",
+          "pass": false
+        },
+        {
+          "description": "Read with documented form media type",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "API-27",
+      "label": "API-27 Clean up optional fixture",
+      "status": 201,
+      "ms": 233,
+      "assertions": [
+        {
+          "description": "HTTP 201",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        },
+        {
+          "description": "Clean up optional fixture",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-28",
+      "label": "API-28 Clean up reverse fixture",
+      "status": 201,
+      "ms": 236,
+      "assertions": [
+        {
+          "description": "HTTP 201",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        },
+        {
+          "description": "Clean up reverse fixture",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-29",
+      "label": "API-29 Clean up zero fixture",
+      "status": 201,
+      "ms": 233,
+      "assertions": [
+        {
+          "description": "HTTP 201",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        },
+        {
+          "description": "Clean up zero fixture",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-30",
+      "label": "API-30 Clean up comparison fixture",
+      "status": 201,
+      "ms": 234,
+      "assertions": [
+        {
+          "description": "HTTP 201",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "API-31",
+      "label": "API-31 Confirm comparison fixture removal",
+      "status": 404,
+      "ms": 234,
+      "assertions": [
+        {
+          "description": "HTTP 404",
+          "pass": true
+        },
+        {
+          "description": "Response under 15 s (diagnostic budget)",
+          "pass": true
+        },
+        {
+          "description": "Response text and type",
+          "pass": true
+        },
+        {
+          "description": "Confirm comparison fixture removal",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-04T18:24:43.743Z",
+  "failed": 7,
+  "assertionCount": 85,
+  "runError": null
+}

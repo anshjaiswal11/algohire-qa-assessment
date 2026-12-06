@@ -1,0 +1,210 @@
+{
+  "browser": "Chromium 151.0.7922.34",
+  "startedAt": "2026-12-04T18:23:02.215Z",
+  "checks": [
+    {
+      "test": "Room create controls",
+      "at": "2026-12-04T18:23:05.756Z",
+      "result": [
+        {
+          "id": "roomName",
+          "type": "text"
+        },
+        {
+          "id": "type",
+          "type": "select-one"
+        },
+        {
+          "id": "accessible",
+          "type": "select-one"
+        },
+        {
+          "id": "roomPrice",
+          "type": "text"
+        },
+        {
+          "id": "wifiCheckbox",
+          "type": "checkbox"
+        },
+        {
+          "id": "tvCheckbox",
+          "type": "checkbox"
+        },
+        {
+          "id": "radioCheckbox",
+          "type": "checkbox"
+        },
+        {
+          "id": "refreshCheckbox",
+          "type": "checkbox"
+        },
+        {
+          "id": "safeCheckbox",
+          "type": "checkbox"
+        },
+        {
+          "id": "viewsCheckbox",
+          "type": "checkbox"
+        }
+      ]
+    },
+    {
+      "test": "Browser create captured",
+      "at": "2026-12-04T18:23:06.217Z",
+      "result": {
+        "method": "POST",
+        "url": "https://automationintesting.online/ui-api/room",
+        "body": {
+          "roomName": "772",
+          "type": "Family",
+          "accessible": false,
+          "description": "Please enter a description for this room",
+          "image": "https://www.mwtestconsultancy.co.uk/img/room1.jpg",
+          "roomPrice": "143",
+          "features": [
+            "WiFi"
+          ]
+        },
+        "status": 200,
+        "contentType": "application/json",
+        "response": {
+          "success": true
+        }
+      }
+    },
+    {
+      "test": "Replay variation",
+      "at": "2026-12-04T18:23:08.182Z",
+      "result": {
+        "url": "https://automationintesting.online/ui-api/room",
+        "method": "POST",
+        "auth": "Existing demo admin session cookie redacted",
+        "requestBody": {
+          "roomName": "812",
+          "type": "Family",
+          "accessible": false,
+          "description": "Synthetic QA room summary entered with the room API.",
+          "image": "https://www.mwtestconsultancy.co.uk/img/room1.jpg",
+          "roomPrice": "143",
+          "features": [
+            "WiFi"
+          ]
+        },
+        "status": 200,
+        "contentType": "application/json",
+        "response": {
+          "success": true
+        }
+      }
+    },
+    {
+      "test": "Readback in public room API",
+      "at": "2026-12-04T18:23:08.496Z",
+      "result": [
+        {
+          "accessible": false,
+          "description": "Please enter a description for this room",
+          "features": [
+            "WiFi"
+          ],
+          "image": "https://www.mwtestconsultancy.co.uk/img/room1.jpg",
+          "roomName": "772",
+          "roomPrice": 143,
+          "roomid": 8,
+          "type": "Family"
+        },
+        {
+          "accessible": false,
+          "description": "Synthetic QA room summary entered with the room API.",
+          "features": [
+            "WiFi"
+          ],
+          "image": "https://www.mwtestconsultancy.co.uk/img/room1.jpg",
+          "roomName": "812",
+          "roomPrice": 143,
+          "roomid": 9,
+          "type": "Family"
+        }
+      ]
+    },
+    {
+      "test": "Guest room discovery before availability",
+      "at": "2026-12-04T18:23:11.845Z",
+      "result": {
+        "roomApiReturnsOwnedRooms": [
+          {
+            "roomid": 8,
+            "roomName": "772"
+          },
+          {
+            "roomid": 9,
+            "roomName": "812"
+          }
+        ],
+        "cardIds": [
+          "1",
+          "2",
+          "3"
+        ],
+        "fixtureIds": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "test": "Guest discovery after a real availability search",
+      "at": "2026-12-04T18:23:12.913Z",
+      "result": {
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-04&checkout=2026-12-05",
+        "status": 200,
+        "roomApiReturnsOwnedRooms": [
+          {
+            "roomid": 8,
+            "roomName": "772"
+          },
+          {
+            "roomid": 9,
+            "roomName": "812"
+          }
+        ],
+        "cardIds": [
+          "3",
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "test": "Delete own room",
+      "at": "2026-12-04T18:23:13.281Z",
+      "result": {
+        "id": 8,
+        "status": 202
+      }
+    },
+    {
+      "test": "Delete own room",
+      "at": "2026-12-04T18:23:13.632Z",
+      "result": {
+        "id": 9,
+        "status": 202
+      }
+    },
+    {
+      "test": "Logout state transition",
+      "at": "2026-12-04T18:23:16.476Z",
+      "result": {
+        "method": "POST",
+        "path": "/ui-api/auth/logout",
+        "status": 500,
+        "body": {
+          "message": "Non-JSON response"
+        },
+        "signinVisible": false,
+        "url": "https://automationintesting.online/"
+      }
+    }
+  ],
+  "finishedAt": "2026-12-04T18:23:17.395Z"
+}
